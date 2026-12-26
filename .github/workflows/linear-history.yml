@@ -20,6 +20,9 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          # The default checkout is GitHub's own test merge of the pull request,
+          # which is a merge commit, so check the branch itself.
+          ref: ${{ github.event.pull_request.head.sha }}
 
       - name: Check for merge commits
         run: |
